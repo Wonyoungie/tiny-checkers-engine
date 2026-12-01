@@ -47,6 +47,7 @@ def mv(b,m):
  if p=="b"and e>27:p="B"
  if p=="w"and e<4:p="W"
  b[e]=p;return b
+# V[p][i]: value of piece p on square i: man 100 + advance (+8 on the back rank), king 170 (+4 centre)
 V={p:[(100+3*(r if p=="b"else 7-r)+8*(r==(0 if p=="b"else 7)))if p in"bw"else 170+4*(0<c<3 and 1<r<6)for i in range(32)for r,c in[(i//4,i%4)]]for p in"bwBW"}
 def ev(b,s):
  v=0;my=[];th=[];o=Q[s]
@@ -62,7 +63,7 @@ def ev(b,s):
    if b[i].isupper():t+=min(max(abs(i//4-j//4),abs(i%4*2+i//4%2-j%4*2-j//4%2))for j in l)
   v+=-3*t if v>0 else 3*t
  n=len(my)+len(th);return v+v*(24-n)//60
-class X(Exception):pass
+class X(Exception):pass  # raised when a search runs out of nodes
 N=0;L=0;T={};B=22000000
 def ng(b,s,d,al,be,nc,pl):
  global N
