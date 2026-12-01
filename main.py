@@ -1,3 +1,6 @@
+# Tiny checkers engine (MIT). Iterative-deepening alpha-beta with a TT and
+# forced-capture extension; depth is bounded by node counts, never a clock:
+# each move gets min(45000, bank/40) nodes from a 22M-node bank per trial.
 import json,os,sys,urllib.request as U
 E=os.environ["MAKEFUN_ENV_URL"]
 def P(p,b):return json.load(U.urlopen(U.Request(E+p,json.dumps(b).encode(),{"content-type":"application/json"})))
@@ -100,4 +103,4 @@ while 1:
  g=P("/game",{})
  if g["status"]=="done":break
  while g["status"]=="your_move":g=P("/move",{"game":g["game"],"move":go(g)})
- print(g["game"],g["outcome"],g["reason"],g.get("opponent"),g.get("clock_left_ms"),file=sys.stderr)
+ print(f'game {g["game"]} vs {g.get("opponent")}: {g["outcome"]} by {g["reason"]}, clock {g.get("clock_left_ms")} ms',file=sys.stderr)
